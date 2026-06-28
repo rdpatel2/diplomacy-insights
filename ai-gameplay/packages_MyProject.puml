@@ -1,0 +1,199 @@
+@startuml packages_MyProject
+set namespaceSeparator none
+package "api" as api {
+}
+package "api.dependencies" as api.dependencies {
+}
+package "api.game_manager" as api.game_manager {
+}
+package "api.main" as api.main {
+}
+package "api.routers" as api.routers {
+}
+package "api.routers.analysis" as api.routers.analysis {
+}
+package "api.routers.games" as api.routers.games {
+}
+package "api.routers.models" as api.routers.models {
+}
+package "api.routers.stats" as api.routers.stats {
+}
+package "api.routers.turns" as api.routers.turns {
+}
+package "config" as config {
+}
+package "config.settings" as config.settings {
+}
+package "database" as database {
+}
+package "database.base" as database.base {
+}
+package "database.models" as database.models {
+}
+package "database.repository" as database.repository {
+}
+package "database.session" as database.session {
+}
+package "llm" as llm {
+}
+package "llm.client" as llm.client {
+}
+package "llm.game_analysis_agent" as llm.game_analysis_agent {
+}
+package "llm.player_agent" as llm.player_agent {
+}
+package "llm.player_analysis_agent" as llm.player_analysis_agent {
+}
+package "models" as models {
+}
+package "models.action" as models.action {
+}
+package "models.agent" as models.agent {
+}
+package "models.analysis" as models.analysis {
+}
+package "models.game" as models.game {
+}
+package "models.message" as models.message {
+}
+package "models.responses" as models.responses {
+}
+package "models.state" as models.state {
+}
+package "prompts" as prompts {
+}
+package "prompts.analysis" as prompts.analysis {
+}
+package "prompts.communication" as prompts.communication {
+}
+package "prompts.diplomacy" as prompts.diplomacy {
+}
+package "prompts.orders" as prompts.orders {
+}
+package "services" as services {
+}
+package "services.agent_coordinator" as services.agent_coordinator {
+}
+package "services.agent_factory" as services.agent_factory {
+}
+package "services.game_analysis" as services.game_analysis {
+}
+package "services.game_orchestrator" as services.game_orchestrator {
+}
+package "services.message_router" as services.message_router {
+}
+package "services.model_analysis" as services.model_analysis {
+}
+package "services.persistence" as services.persistence {
+}
+api.dependencies --> database.session
+api.game_manager --> models.game
+api.game_manager --> services.game_orchestrator
+api.main --> api.routers
+api.main --> config.settings
+api.main --> database.base
+api.main --> database.models
+api.main --> database.session
+api.routers.analysis --> api.dependencies
+api.routers.analysis --> database.repository
+api.routers.games --> api.dependencies
+api.routers.games --> api.game_manager
+api.routers.games --> database.repository
+api.routers.games --> services.persistence
+api.routers.models --> api.dependencies
+api.routers.models --> config
+api.routers.models --> database.repository
+api.routers.models --> database.session
+api.routers.models --> models.responses
+api.routers.stats --> api.dependencies
+api.routers.stats --> database.repository
+api.routers.stats --> models.responses
+api.routers.turns --> api.dependencies
+api.routers.turns --> database.repository
+config --> config.settings
+database --> database.base
+database --> database.session
+database.base --> config
+database.models --> database.base
+database.repository --> database.models
+database.session --> database.base
+llm --> llm.client
+llm --> llm.game_analysis_agent
+llm --> llm.player_agent
+llm --> llm.player_analysis_agent
+llm.game_analysis_agent --> config.settings
+llm.game_analysis_agent --> llm.client
+llm.game_analysis_agent --> models.analysis
+llm.player_agent --> config.settings
+llm.player_agent --> llm.client
+llm.player_agent --> models.action
+llm.player_agent --> models.message
+llm.player_analysis_agent --> config.settings
+llm.player_analysis_agent --> llm.client
+llm.player_analysis_agent --> models.analysis
+models --> models.action
+models --> models.agent
+models --> models.analysis
+models --> models.game
+models --> models.message
+models --> models.state
+prompts --> prompts.analysis
+prompts --> prompts.communication
+prompts --> prompts.diplomacy
+prompts --> prompts.orders
+prompts.analysis --> models.analysis
+prompts.analysis --> prompts.diplomacy
+prompts.communication --> models.message
+prompts.communication --> models.state
+prompts.communication --> prompts.diplomacy
+prompts.orders --> models.message
+prompts.orders --> models.state
+prompts.orders --> prompts.diplomacy
+services --> services.agent_coordinator
+services --> services.agent_factory
+services --> services.game_analysis
+services --> services.game_orchestrator
+services --> services.message_router
+services --> services.model_analysis
+services --> services.persistence
+services.agent_coordinator --> llm.player_agent
+services.agent_coordinator --> models.action
+services.agent_coordinator --> models.agent
+services.agent_coordinator --> models.message
+services.agent_coordinator --> models.state
+services.agent_coordinator --> prompts.communication
+services.agent_coordinator --> prompts.orders
+services.agent_factory --> models.agent
+services.agent_factory --> models.game
+services.game_analysis --> llm.game_analysis_agent
+services.game_analysis --> models.analysis
+services.game_analysis --> models.state
+services.game_analysis --> prompts.analysis
+services.game_orchestrator --> config.settings
+services.game_orchestrator --> database.base
+services.game_orchestrator --> database.session
+services.game_orchestrator --> models.agent
+services.game_orchestrator --> models.game
+services.game_orchestrator --> models.message
+services.game_orchestrator --> models.state
+services.game_orchestrator --> services.agent_coordinator
+services.game_orchestrator --> services.agent_factory
+services.game_orchestrator --> services.game_analysis
+services.game_orchestrator --> services.message_router
+services.game_orchestrator --> services.model_analysis
+services.game_orchestrator --> services.persistence
+services.message_router --> models.agent
+services.message_router --> models.message
+services.message_router --> services.persistence
+services.model_analysis --> llm.player_analysis_agent
+services.model_analysis --> models.analysis
+services.model_analysis --> models.state
+services.model_analysis --> prompts.analysis
+services.persistence --> config.settings
+services.persistence --> database.models
+services.persistence --> database.repository
+services.persistence --> models.agent
+services.persistence --> models.analysis
+services.persistence --> models.game
+services.persistence --> models.message
+@enduml

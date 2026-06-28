@@ -1,0 +1,561 @@
+@startuml classes_MyProject
+set namespaceSeparator none
+class "ActionORM" as database.models.ActionORM {
+  action_id
+  agent_id
+  order_notation
+  order_type
+  turn_id
+  unit_location
+  unit_type
+}
+class "ActionRepository" as database.repository.ActionRepository {
+  session
+  create() -> ActionORM
+  delete_by_id(record_id: Any) -> bool
+  get_by_id(record_id: Any) -> Optional[ActionORM]
+  list_all() -> List[ActionORM]
+  list_by_turn(turn_id: str, skip: int, limit: int) -> List[ActionORM]
+}
+class "Agent" as models.agent.Agent {
+  agent_id : Optional[UUID]
+  config : Optional[AgentConfig]
+  game_id : Optional[UUID]
+  power_name : Optional[str]
+}
+class "AgentConfig" as models.agent.AgentConfig {
+  model : Optional[str]
+  model_config : ConfigDict
+}
+class "AgentCoordinator" as services.agent_coordinator.AgentCoordinator {
+  agents : Dict[str, Agent]
+  logger : NoneType, RootLogger
+  message_mode : str
+  message_passes : int
+  message_time_limit : float
+  messages : List[DiplomaticMessage]
+  player_agents : Dict[str, PlayerAgent]
+  get_all_orders(possible_orders: Dict[str, List[str]], orderable_locations: Dict[str, List[str]], centers: Dict[str, List[str]], game_state: GameState, current_turn: int, max_turns: Optional[int]) -> tuple[Dict[str, List[str]], Dict[str, Optional[Usage]]]
+  get_messages(send_callback: Callable[[str, str, str], None], game_state: Optional[GameState], current_turn: int, max_turns: Optional[int]) -> tuple[List[DiplomaticMessage], Dict[str, Optional[Usage]]]
+}
+class "AgentFactory" as services.agent_factory.AgentFactory {
+  build_agents(game_config: GameConfig, game_id: str) -> list[Agent]
+}
+class "AgentORM" as database.models.AgentORM {
+  agent_id
+  config
+  game_id
+  model_name
+  power_name
+  winner
+}
+class "AgentRepository" as database.repository.AgentRepository {
+  session
+  create() -> AgentORM
+  delete_by_id(record_id: Any) -> bool
+  get_by_game_and_power(game_id: str, power_name: str) -> Optional[AgentORM]
+  get_by_id(record_id: Any) -> Optional[AgentORM]
+  get_winner_by_game(game_id: str) -> Optional[AgentORM]
+  list_all() -> List[AgentORM]
+  list_by_game(game_id: str, skip: int, limit: int) -> List[AgentORM]
+  set_winner_flag(agent_id: str) -> bool
+}
+class "AllianceAnalysisResponse" as models.analysis.AllianceAnalysisResponse {
+  alliances : List[AllianceRecord]
+}
+class "AllianceMemberORM" as database.models.AllianceMemberORM {
+  agent_id
+  alliance_id
+}
+class "AllianceMemberRepository" as database.repository.AllianceMemberRepository {
+  session
+  create() -> AllianceMemberORM
+  delete_by_id(record_id: Any) -> bool
+  get_by_id(record_id: Any) -> Optional[AllianceMemberORM]
+  list_all() -> List[AllianceMemberORM]
+  list_by_alliance(alliance_id: str) -> List[AllianceMemberORM]
+}
+class "AllianceORM" as database.models.AllianceORM {
+  alliance_id
+  breaking_party
+  end_turn
+  game_id
+  reasoning
+  start_turn
+}
+class "AllianceRecord" as models.analysis.AllianceRecord {
+  alliance_members : Optional[List[str]]
+  breaking_party : Optional[str]
+  reasoning : Optional[str]
+  turn_broken : Optional[str]
+  turn_formed : Optional[str]
+}
+class "AllianceRepository" as database.repository.AllianceRepository {
+  session
+  create() -> AllianceORM
+  delete_by_game(game_id: str) -> int
+  delete_by_id(record_id: Any) -> bool
+  get_by_id(record_id: Any) -> Optional[AllianceORM]
+  list_all() -> List[AllianceORM]
+  list_by_game(game_id: str, skip: int, limit: int) -> List[AllianceORM]
+}
+class "Base" as database.base.Base {
+}
+class "CharacteristicAnalysisResponse" as models.analysis.CharacteristicAnalysisResponse {
+  characteristics : List[CharacteristicRecord]
+}
+class "CharacteristicRecord" as models.analysis.CharacteristicRecord {
+  power_name : Optional[str]
+  reasoning : Optional[str]
+  traits : Optional[Dict[str, bool]]
+}
+class "CommMode" as models.game.CommMode {
+  name
+}
+class "DiplomaticMessage" as models.message.DiplomaticMessage {
+  message : Optional[str]
+  recipient : Optional[str]
+  sender : Optional[str]
+  timestamp : Optional[datetime]
+}
+class "Game" as models.game.Game {
+  completed_at : Optional[datetime]
+  config : Optional[GameConfig]
+  current_phase : Optional[str]
+  current_turn : Optional[int]
+  game_id : Optional[UUID]
+  model_config : ConfigDict
+  started_at : Optional[datetime]
+  status : Optional[GameStatus]
+}
+class "GameAnalysis" as services.game_analysis.GameAnalysis {
+  agent
+  logger : NoneType, RootLogger
+  alliance_analysis(game_id: str, phase_history: List[PhaseRecord], agents: Optional[dict], persistence) -> None
+  summary_analysis(game_id: str, phase_history: List[PhaseRecord], persistence) -> None
+}
+class "GameAnalysisAgent" as llm.game_analysis_agent.GameAnalysisAgent {
+  alliance_agent : Agent[None, AllianceAnalysisResponse]
+  base_delay : Optional[float]
+  characteristic_agent : Agent[None, str]
+  logger : NoneType, RootLogger
+  max_retries : Optional[int]
+  summary_agent : Agent[None, str]
+  {abstract}analyze_alliances(prompt: str) -> tuple[Optional[AllianceAnalysisResponse], Optional[Usage]]
+  analyze_characteristics(prompt: str) -> tuple[Optional[CharacteristicAnalysisResponse], Optional[Usage]]
+  analyze_summary(prompt: str) -> tuple[Optional[str], Optional[Usage]]
+}
+class "GameConfig" as models.game.GameConfig {
+  analysis_model : Optional[str]
+  comm_mode : Optional[CommMode]
+  comm_passes : Optional[int]
+  comm_time_limit : Optional[float]
+  game_variant : Optional[GameVariant]
+  max_turns : Optional[int]
+  model_config : ConfigDict
+  powers : Optional[Dict[str, PowerConfig]]
+}
+class "GameConfigORM" as database.models.GameConfigORM {
+  analysis_model
+  analysis_thinking
+  comm_mode
+  comm_passes
+  comm_time_limit
+  game_id
+  llm_max_tokens
+  llm_temperature
+  max_turns
+  player_thinking
+  turn_history_size
+}
+class "GameConfigRepository" as database.repository.GameConfigRepository {
+  session
+  create() -> GameConfigORM
+  delete_by_id(record_id: Any) -> bool
+  get_by_id(record_id: Any) -> Optional[GameConfigORM]
+  list_all() -> List[GameConfigORM]
+}
+class "GameORM" as database.models.GameORM {
+  current_phase
+  current_turn
+  end_time
+  game_analysis
+  game_id
+  phase_history
+  start_time
+  status
+}
+class "GameOrchestrator" as services.game_orchestrator.GameOrchestrator {
+  coordinator
+  engine : ServerGame
+  game
+  game_analysis
+  game_state
+  logger : NoneType, RootLogger
+  message_router : Optional[MessageRouter]
+  model_analysis
+  output_path : Optional[str]
+  persist_to_db : bool
+  server : NoneType, Server
+  run() -> Game
+  save_game(output_path: str) -> None
+  start() -> None
+  stop() -> None
+}
+class "GameRepository" as database.repository.GameRepository {
+  session
+  create() -> GameORM
+  delete_by_id(record_id: Any) -> bool
+  get_by_id(record_id: Any) -> Optional[GameORM]
+  list_all(skip: int, limit: int) -> List[GameORM]
+  set_current_turn_and_phase(game_id: str, current_turn: int, current_phase: str) -> bool
+  set_end_time(game_id: str, end_time: datetime) -> bool
+  set_game_analysis(game_id: str, data: Any) -> bool
+  set_phase_history(game_id: str, data: Any) -> bool
+  update_status(game_id: str, status: str) -> bool
+}
+class "GameStartRequest" as api.routers.games.GameStartRequest {
+  analysis_model : Optional[str]
+  comm_mode : Optional[str]
+  comm_passes : Optional[int]
+  comm_time : Optional[float]
+  map_variant : Optional[str]
+  max_turns : Optional[int]
+  model : Optional[str]
+  model_config : ConfigDict
+  output : Optional[str]
+  persist_db : Optional[bool]
+  power_models : Optional[Dict[str, str]]
+}
+class "GameState" as models.state.GameState {
+  current_phase : str
+  possible_orders : Optional[Dict[str, List[str]]]
+  supply_centers : Optional[Dict[str, List[str]]]
+  territories : Optional[Dict[str, List[str]]]
+  turn_history : Optional[List[TurnSnapshot]]
+  unit_positions : Optional[Dict[str, List[UnitInfo]]]
+  add_snapshot(snapshot: TurnSnapshot, max_history: int) -> None
+}
+class "GameStatus" as models.game.GameStatus {
+  name
+}
+class "GameSummaryStats" as models.responses.GameSummaryStats {
+  completed_games : Optional[int]
+  pending_games : Optional[int]
+  running_games : Optional[int]
+  terminated_games : Optional[int]
+  total_games : Optional[int]
+}
+class "GameVariant" as models.game.GameVariant {
+  name
+}
+class "LLMModelFactory" as llm.client.LLMModelFactory {
+  create_model(model_id: str, api_key: str, base_url: str) -> OpenAIChatModel
+  create_model_settings(temperature: float, max_tokens: int, timeout: float) -> OpenAIChatModelSettings
+}
+class "LLMUsageORM" as database.models.LLMUsageORM {
+  agent_id
+  call_type
+  game_id
+  request_tokens
+  response_tokens
+  timestamp
+  total_tokens
+  turn_id
+  usage_id
+}
+class "LLMUsageRepository" as database.repository.LLMUsageRepository {
+  session
+  create() -> LLMUsageORM
+}
+class "LeaderboardEntry" as models.responses.LeaderboardEntry {
+  games_played : Optional[int]
+  model : Optional[str]
+  wins : Optional[int]
+}
+class "MessageAction" as models.message.MessageAction {
+  name
+}
+class "MessageORM" as database.models.MessageORM {
+  message_id
+  message_text
+  receiver_id
+  sender_id
+  timestamp
+  turn_id
+}
+class "MessageRepository" as database.repository.MessageRepository {
+  session
+  create() -> MessageORM
+  delete_by_id(record_id: Any) -> bool
+  get_by_id(record_id: Any) -> Optional[MessageORM]
+  list_all() -> List[MessageORM]
+  list_by_game(game_id: str, skip: int, limit: int) -> List[MessageORM]
+  list_by_turn(turn_id: str, skip: int, limit: int) -> List[MessageORM]
+}
+class "MessageResponse" as models.message.MessageResponse {
+  action : Optional[MessageAction]
+  message : Optional[str]
+  recipient : Optional[str]
+}
+class "MessageRouter" as services.message_router.MessageRouter {
+  engine : Any
+  logger : NoneType, RootLogger
+  persistence : Optional[PersistenceService]
+  route(messages: List[DiplomaticMessage], turn_id: Optional[str], agents: Optional[Dict[str, Agent]]) -> None
+  route_single(message: DiplomaticMessage) -> None
+}
+class "ModelAnalysis" as services.model_analysis.ModelAnalysis {
+  agent
+  logger : NoneType, RootLogger
+  turn_characteristic_analysis(game_id: str, turn_id: str, phase: str, phase_history: List[PhaseRecord], agents: Optional[dict], persistence) -> None
+}
+class "ModelEntry" as models.responses.ModelEntry {
+  active : Optional[bool]
+  model_name : Optional[str]
+  provider : Optional[str]
+}
+class "ModelORM" as database.models.ModelORM {
+  active
+  model_name
+  provider
+}
+class "ModelRepository" as database.repository.ModelRepository {
+  session
+  create() -> ModelORM
+  delete_by_id(record_id: Any) -> bool
+  get_by_id(record_id: Any) -> Optional[ModelORM]
+  get_or_create(model_name: str, provider: str) -> ModelORM
+  list_all(active_only: bool) -> List[ModelORM]
+  set_active(model_name: str, active: bool) -> bool
+  upsert(model_name: str, provider: str, active: bool) -> ModelORM
+}
+class "OrderResponse" as models.action.OrderResponse {
+  order_selections : Optional[List[str]]
+  reasoning : Optional[str]
+}
+class "OrderSelection" as models.action.OrderSelection {
+  available_orders : Optional[List[str]]
+  location : Optional[str]
+  selected_order : Optional[str]
+  timestamp : Optional[datetime]
+}
+class "OrderTypeORM" as database.models.OrderTypeORM {
+  order_type
+}
+class "OrderTypeRepository" as database.repository.OrderTypeRepository {
+  session
+  create() -> OrderTypeORM
+  delete_by_id(record_id: Any) -> bool
+  get_by_id(record_id: Any) -> Optional[OrderTypeORM]
+  get_or_create(order_type: str) -> OrderTypeORM
+  list_all() -> List[OrderTypeORM]
+}
+class "PersistenceService" as services.persistence.PersistenceService {
+  action_repo
+  agent_repo
+  alliance_member_repo
+  alliance_repo
+  game_config_repo
+  game_repo
+  llm_usage_repo
+  logger : NoneType, RootLogger
+  message_repo
+  model_repo
+  order_type_repo
+  power_repo
+  session
+  turn_characteristic_repo
+  turn_repo
+  unit_type_repo
+  delete_game(game_id: str) -> bool
+  persist_actions(turn_id: str, agent_id: str, orders: List[str], unit_positions: Dict) -> None
+  persist_alliances(game_id: str, alliances: List[AllianceRecord], agents: Dict[str, Agent]) -> None
+  persist_analysis(game_id: str, summary: str) -> None
+  persist_characteristics(game_id: str, turn_id: str, phase: str, characteristics: List[CharacteristicRecord], agents: Dict[str, Agent]) -> None
+  persist_game_end(game_id: str, status: str, end_time: datetime, winner_power: Optional[str]) -> None
+  persist_game_start(game: Game, agents: List[Agent]) -> None
+  persist_llm_usage(game_id: str, agent_id: Optional[str], turn_id: Optional[str], call_type: str, usage) -> None
+  persist_messages(turn_id: str, messages: List[DiplomaticMessage], agents: Dict[str, Agent]) -> None
+  persist_turn(game_id: str, phase: str, game_state: dict) -> str
+  persist_turn_impactful(game_id: str, phases: List[str]) -> None
+  persist_turn_progress(game_id: str, current_turn: int, current_phase: str) -> None
+  update_turn_game_state(turn_id: str, game_state: dict) -> None
+}
+class "PhaseRecord" as models.state.PhaseRecord {
+  messages : Optional[Dict[str, List[Dict]]]
+  name : Optional[str]
+  orders : Optional[Dict[str, List[str]]]
+  results : Optional[Dict[str, List[str]]]
+  state : Optional[Dict[str, Any]]
+}
+class "PlayerAgent" as llm.player_agent.PlayerAgent {
+  base_delay : Optional[float]
+  logger : NoneType, RootLogger
+  max_retries : Optional[int]
+  message_agent : Agent[None, MessageResponse]
+  model_id : str
+  order_agent : Agent[None, OrderResponse]
+  get_message(prompt: str) -> tuple[Optional[MessageResponse], Optional[Usage]]
+  get_orders(prompt: str) -> tuple[Optional[OrderResponse], Optional[Usage]]
+}
+class "PlayerAnalysisAgent" as llm.player_analysis_agent.PlayerAnalysisAgent {
+  agent : Agent[None, str]
+  base_delay : Optional[float]
+  logger : NoneType, RootLogger
+  max_retries : Optional[int]
+  {abstract}analyze_turn(prompt: str) -> tuple[Optional[CharacteristicAnalysisResponse], Optional[Usage]]
+}
+class "PowerConfig" as models.game.PowerConfig {
+  model : Optional[str]
+  model_config : ConfigDict
+}
+class "PowerORM" as database.models.PowerORM {
+  power_name
+}
+class "PowerRepository" as database.repository.PowerRepository {
+  session
+  create() -> PowerORM
+  delete_by_id(record_id: Any) -> bool
+  get_by_id(record_id: Any) -> Optional[PowerORM]
+  get_or_create(power_name: str) -> PowerORM
+  list_all() -> List[PowerORM]
+}
+class "PowerWinRate" as models.responses.PowerWinRate {
+  games_played : Optional[int]
+  power : Optional[str]
+  win_rate : Optional[float]
+  wins : Optional[int]
+}
+class "SetModelActiveRequest" as api.routers.models.SetModelActiveRequest {
+  active : Optional[bool]
+}
+class "Settings" as config.settings.Settings {
+  analysis_max_tokens : Optional[int]
+  analysis_model : Optional[str]
+  cors_origins : Optional[List[str]]
+  database_url : Optional[str]
+  api_key : Optional[str]
+  base_url : Optional[str]
+  llm_max_retries : Optional[int]
+  llm_max_tokens : Optional[int]
+  llm_retry_delay : Optional[float]
+  llm_temperature : Optional[float]
+  llm_timeout : Optional[float]
+  log_dir : Optional[Path]
+  log_level : Optional[str]
+  model_config : SettingsConfigDict
+  persist_to_db : Optional[bool]
+  turn_delay : Optional[float]
+  turn_history_size : Optional[int]
+}
+class "StatsRepository" as database.repository.StatsRepository {
+  session
+  get_game_summary() -> dict
+  get_leaderboard() -> List[dict]
+  get_power_stats() -> List[dict]
+}
+class "TurnCharacteristicORM" as database.models.TurnCharacteristicORM {
+  agent_id
+  reasoning
+  traits
+  turn_id
+}
+class "TurnCharacteristicRepository" as database.repository.TurnCharacteristicRepository {
+  session
+  create() -> TurnCharacteristicORM
+  delete_by_id(record_id: Any) -> bool
+  get_by_id(record_id: Any) -> Optional[TurnCharacteristicORM]
+  list_all() -> List[TurnCharacteristicORM]
+  list_by_turn(turn_id: str, skip: int, limit: int) -> List[TurnCharacteristicORM]
+  upsert(turn_id: str, agent_id: str, traits: dict, reasoning: str) -> TurnCharacteristicORM
+}
+class "TurnORM" as database.models.TurnORM {
+  game_id
+  game_state
+  impactful
+  phase
+  turn_id
+}
+class "TurnRepository" as database.repository.TurnRepository {
+  session
+  create() -> TurnORM
+  delete_by_id(record_id: Any) -> bool
+  get_by_game_and_phase(game_id: str, phase: str) -> Optional[TurnORM]
+  get_by_id(record_id: Any) -> Optional[TurnORM]
+  list_all() -> List[TurnORM]
+  list_by_game(game_id: str, skip: int, limit: int) -> List[TurnORM]
+  set_impactful(turn_id: str) -> bool
+  update_game_state(turn_id: str, game_state: dict) -> bool
+}
+class "TurnSnapshot" as models.state.TurnSnapshot {
+  orders_submitted : Optional[Dict[str, List[str]]]
+  phase : Optional[str]
+  supply_centers : Optional[Dict[str, List[str]]]
+  territories : Optional[Dict[str, List[str]]]
+  unit_positions : Optional[Dict[str, List[UnitInfo]]]
+}
+class "UnitInfo" as models.state.UnitInfo {
+  location : Optional[str]
+  unit_type : Optional[str]
+}
+class "UnitTypeORM" as database.models.UnitTypeORM {
+  unit_type
+}
+class "UnitTypeRepository" as database.repository.UnitTypeRepository {
+  session
+  create() -> UnitTypeORM
+  delete_by_id(record_id: Any) -> bool
+  get_by_id(record_id: Any) -> Optional[UnitTypeORM]
+  get_or_create(unit_type: str) -> UnitTypeORM
+  list_all() -> List[UnitTypeORM]
+}
+class "UpsertModelRequest" as api.routers.models.UpsertModelRequest {
+  active : Optional[bool]
+  model_name : Optional[str]
+  provider : Optional[str]
+}
+database.models.ActionORM --|> database.base.Base
+database.models.AgentORM --|> database.base.Base
+database.models.AllianceMemberORM --|> database.base.Base
+database.models.AllianceORM --|> database.base.Base
+database.models.GameConfigORM --|> database.base.Base
+database.models.GameORM --|> database.base.Base
+database.models.LLMUsageORM --|> database.base.Base
+database.models.MessageORM --|> database.base.Base
+database.models.ModelORM --|> database.base.Base
+database.models.OrderTypeORM --|> database.base.Base
+database.models.PowerORM --|> database.base.Base
+database.models.TurnCharacteristicORM --|> database.base.Base
+database.models.TurnORM --|> database.base.Base
+database.models.UnitTypeORM --|> database.base.Base
+services.agent_coordinator.AgentCoordinator --> models.message.DiplomaticMessage : messages
+database.repository.ActionRepository --* services.persistence.PersistenceService : action_repo
+database.repository.AgentRepository --* services.persistence.PersistenceService : agent_repo
+database.repository.AllianceMemberRepository --* services.persistence.PersistenceService : alliance_member_repo
+database.repository.AllianceRepository --* services.persistence.PersistenceService : alliance_repo
+database.repository.GameConfigRepository --* services.persistence.PersistenceService : game_config_repo
+database.repository.GameRepository --* services.persistence.PersistenceService : game_repo
+database.repository.LLMUsageRepository --* services.persistence.PersistenceService : llm_usage_repo
+database.repository.MessageRepository --* services.persistence.PersistenceService : message_repo
+database.repository.ModelRepository --* services.persistence.PersistenceService : model_repo
+database.repository.OrderTypeRepository --* services.persistence.PersistenceService : order_type_repo
+database.repository.PowerRepository --* services.persistence.PersistenceService : power_repo
+database.repository.TurnCharacteristicRepository --* services.persistence.PersistenceService : turn_characteristic_repo
+database.repository.TurnRepository --* services.persistence.PersistenceService : turn_repo
+database.repository.UnitTypeRepository --* services.persistence.PersistenceService : unit_type_repo
+llm.game_analysis_agent.GameAnalysisAgent --* services.game_analysis.GameAnalysis : agent
+llm.player_agent.PlayerAgent --* services.agent_coordinator.AgentCoordinator : player_agents
+llm.player_analysis_agent.PlayerAnalysisAgent --* services.model_analysis.ModelAnalysis : agent
+models.action.OrderResponse --* llm.player_agent.PlayerAgent : order_agent
+models.analysis.AllianceAnalysisResponse --* llm.game_analysis_agent.GameAnalysisAgent : alliance_agent
+models.message.MessageResponse --* llm.player_agent.PlayerAgent : message_agent
+models.state.GameState --* services.game_orchestrator.GameOrchestrator : game_state
+services.agent_coordinator.AgentCoordinator --* services.game_orchestrator.GameOrchestrator : coordinator
+services.game_analysis.GameAnalysis --* services.game_orchestrator.GameOrchestrator : game_analysis
+services.message_router.MessageRouter --* services.game_orchestrator.GameOrchestrator : message_router
+services.model_analysis.ModelAnalysis --* services.game_orchestrator.GameOrchestrator : model_analysis
+models.agent.Agent --o services.agent_coordinator.AgentCoordinator : agents
+models.game.Game --o services.game_orchestrator.GameOrchestrator : game
+services.persistence.PersistenceService --o services.message_router.MessageRouter : persistence
+@enduml

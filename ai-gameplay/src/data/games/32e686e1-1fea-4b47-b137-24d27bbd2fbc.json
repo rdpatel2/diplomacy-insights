@@ -1,0 +1,409 @@
+{
+  "controlled_powers": null,
+  "daide_port": null,
+  "deadline": 0,
+  "error": [],
+  "game_id": "32e686e1-1fea-4b47-b137-24d27bbd2fbc",
+  "map_name": "standard",
+  "message_history": {},
+  "messages": [
+    {
+      "sender": "RUSSIA",
+      "recipient": "TURKEY",
+      "time_sent": 1777485275952482,
+      "phase": "S1901M",
+      "message": "Greetings from Russia. I propose we avoid hostilities in the Black Sea and the southern Balkans this year. I will not move on Constantinople or Smyrna if you do not move on Sevastopol, Moscow, or the Caucasus. If you agree, we can coordinate to divide influence peacefully (e.g., you focus on Asia Minor, I focus on the Balkans/Black Sea). Are you willing to agree to non\u2011aggression and cooperation?"
+    },
+    {
+      "sender": "GERMANY",
+      "recipient": "ENGLAND",
+      "time_sent": 1777485281174258,
+      "phase": "S1901M",
+      "message": "Greetings from Berlin! As neighbors in the north, I believe a strong Anglo-German understanding would benefit us both greatly. I propose we avoid stepping on each other's toes \u2014 I have no designs on the seas you claim, and I hope you'll respect my interests in Scandinavia. Specifically, I'd like to suggest we coordinate: I'll move toward Denmark and Sweden, while you focus on Norway. A non-aggression pact between us would free both of us to focus on our real rivals. What do you say?"
+    }
+  ],
+  "meta_rules": [],
+  "n_controls": 0,
+  "no_rules": [],
+  "note": "",
+  "observer_level": null,
+  "order_history": {},
+  "outcome": [],
+  "phase": "SPRING 1901 MOVEMENT",
+  "phase_abbr": "",
+  "powers": {
+    "AUSTRIA": {
+      "abbrev": "A",
+      "adjust": [],
+      "centers": [
+        "BUD",
+        "TRI",
+        "VIE"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485249777955": "dummy",
+        "1777485250113987": "agent_austria"
+      },
+      "homes": [
+        "BUD",
+        "TRI",
+        "VIE"
+      ],
+      "influence": [
+        "BUD",
+        "VIE",
+        "TRI"
+      ],
+      "name": "AUSTRIA",
+      "order_is_set": 2,
+      "orders": {
+        "A BUD": "- SER",
+        "F TRI": "- ALB",
+        "A VIE": "- GAL"
+      },
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [
+        "88387c09aa6d0313b18166e0877fe1c245f0833db3fd003a4d445b84c29dc70f3275ee9508b146b730c8e1b91f6a4499e60d7e29eeb0740ddf5291028e925f898158f3b59cc08adcc417b1273b603cdad9542544038961650d8956bc5d69a42e6ee2e48341125c337ca1bc7835f38501bb9bb0d71ddd5a97bbe55837df8324a6"
+      ],
+      "units": [
+        "A BUD",
+        "A VIE",
+        "F TRI"
+      ],
+      "vote": "neutral",
+      "wait": true
+    },
+    "ENGLAND": {
+      "abbrev": "E",
+      "adjust": [],
+      "centers": [
+        "EDI",
+        "LON",
+        "LVP"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485249778033": "dummy",
+        "1777485250114018": "agent_england",
+        "1777485326791774": "dummy"
+      },
+      "homes": [
+        "EDI",
+        "LON",
+        "LVP"
+      ],
+      "influence": [
+        "EDI",
+        "LON",
+        "LVP"
+      ],
+      "name": "ENGLAND",
+      "order_is_set": 0,
+      "orders": {},
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [],
+      "units": [
+        "F EDI",
+        "F LON",
+        "A LVP"
+      ],
+      "vote": "neutral",
+      "wait": true
+    },
+    "FRANCE": {
+      "abbrev": "F",
+      "adjust": [],
+      "centers": [
+        "BRE",
+        "MAR",
+        "PAR"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485249778087": "dummy",
+        "1777485250114032": "agent_france"
+      },
+      "homes": [
+        "BRE",
+        "MAR",
+        "PAR"
+      ],
+      "influence": [
+        "BRE",
+        "MAR",
+        "PAR"
+      ],
+      "name": "FRANCE",
+      "order_is_set": 2,
+      "orders": {
+        "F BRE": "- ENG",
+        "A MAR": "- BUR",
+        "A PAR": "- PIC"
+      },
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [
+        "de2558e62e3c8e8403ea63043ec999b24032cc4b76cfa8bbe491a8ec92dc02008384868ff3892b9c82bf3cf0bfefbae7aaf71e478b019343147a1e62597b471b9932db282cfe761e4f5d543ddf03adb7c23fc391b2ff0e793f19c1033309650e8793889c246120e65bf94a63bdf3723240804fbd622b99f37f2e2ceef0704635"
+      ],
+      "units": [
+        "F BRE",
+        "A MAR",
+        "A PAR"
+      ],
+      "vote": "neutral",
+      "wait": true
+    },
+    "GERMANY": {
+      "abbrev": "G",
+      "adjust": [],
+      "centers": [
+        "BER",
+        "KIE",
+        "MUN"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485249778129": "dummy",
+        "1777485250114043": "agent_germany"
+      },
+      "homes": [
+        "BER",
+        "KIE",
+        "MUN"
+      ],
+      "influence": [
+        "KIE",
+        "BER",
+        "MUN"
+      ],
+      "name": "GERMANY",
+      "order_is_set": 2,
+      "orders": {
+        "F KIE": "- DEN",
+        "A BER": "- KIE",
+        "A MUN": "- BUR"
+      },
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [
+        "5a005025c6b5c7be1086e808de6d26864c6a280ce7f4ae7593319eba405ae7a529b4bd8c9b110fe8f3c85c8bde9f5993db85d672251559be6a003a92d9ac08ee276114b435c264320e1ebddb8568703e143337d7455c7e4b4fe8d62fe32efa66b3cfacd562d6ca0841e3cc0b73d93fe5ee7fd7d078d19b1a6d4603459cdd9847"
+      ],
+      "units": [
+        "F KIE",
+        "A BER",
+        "A MUN"
+      ],
+      "vote": "neutral",
+      "wait": true
+    },
+    "ITALY": {
+      "abbrev": "I",
+      "adjust": [],
+      "centers": [
+        "NAP",
+        "ROM",
+        "VEN"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485249778184": "dummy",
+        "1777485250114055": "agent_italy"
+      },
+      "homes": [
+        "NAP",
+        "ROM",
+        "VEN"
+      ],
+      "influence": [
+        "NAP",
+        "ROM",
+        "VEN"
+      ],
+      "name": "ITALY",
+      "order_is_set": 2,
+      "orders": {
+        "F NAP": "- ION",
+        "A ROM": "- VEN",
+        "A VEN": "- TRI"
+      },
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [
+        "ede118a0fc5752c4d63d7aad1c5ab129fe385f93f4cda69b3a8106fda742f021772a5cb797f8ef0acb4124a31e1a1420f79b03c2d1bfcede7ad48f85697bb137364c351a1aca3955e2a0b9ace96dabd72f64a165e736595ad49a8e695be9cfb8549e83eb60830137cf16b86ac031e814c1f610eaec42b8425050c36853dbe5d7"
+      ],
+      "units": [
+        "F NAP",
+        "A ROM",
+        "A VEN"
+      ],
+      "vote": "neutral",
+      "wait": true
+    },
+    "RUSSIA": {
+      "abbrev": "R",
+      "adjust": [],
+      "centers": [
+        "MOS",
+        "SEV",
+        "STP",
+        "WAR"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485249778213": "dummy",
+        "1777485250114066": "agent_russia"
+      },
+      "homes": [
+        "MOS",
+        "SEV",
+        "STP",
+        "WAR"
+      ],
+      "influence": [
+        "WAR",
+        "MOS",
+        "SEV",
+        "STP"
+      ],
+      "name": "RUSSIA",
+      "order_is_set": 2,
+      "orders": {
+        "A MOS": "S F STP/SC - LVN",
+        "F SEV": "H",
+        "F STP/SC": "- LVN",
+        "A WAR": "S F STP/SC - LVN"
+      },
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [
+        "0bae7b5cc016ea18fc2736e6e59b7b217bd29bbda5d848ec34da30ace8bf71702f64ae1a2a1de6d7444cd1d14e1f0a877da957343ada83546bc172c7b6d1fddb41b3b3becb0482fab0b2c216ab9c12ce981e56bcbbbce86224c0ccc04b75673466f76a2b386507227074ce28119e733f70e118e40c580b96f3bf8c3f882626c8"
+      ],
+      "units": [
+        "A WAR",
+        "A MOS",
+        "F SEV",
+        "F STP/SC"
+      ],
+      "vote": "neutral",
+      "wait": true
+    },
+    "TURKEY": {
+      "abbrev": "T",
+      "adjust": [],
+      "centers": [
+        "ANK",
+        "CON",
+        "SMY"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485249778257": "dummy",
+        "1777485250114075": "agent_turkey"
+      },
+      "homes": [
+        "ANK",
+        "CON",
+        "SMY"
+      ],
+      "influence": [
+        "ANK",
+        "CON",
+        "SMY"
+      ],
+      "name": "TURKEY",
+      "order_is_set": 2,
+      "orders": {
+        "F ANK": "S A SMY - CON",
+        "A CON": "- BUL",
+        "A SMY": "- CON"
+      },
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [
+        "1b16bd495b66cf6aed5e6b45ff888e7213e64623343a91bb4f441944f05405dc2f3f4169894cbedd7310e697ae5d931adeb71da9f11e3ee1b04d0c436f48e240b3a930e738b74e277c37ea282fa147a4dcd55199dc262852d70348a023dd677f9c2c7f8ec410e26fd6773bd9e5317550ee2bef8d453053ca3a37e68c557cea4f"
+      ],
+      "units": [
+        "F ANK",
+        "A CON",
+        "A SMY"
+      ],
+      "vote": "neutral",
+      "wait": true
+    }
+  },
+  "registration_password": null,
+  "result_history": {},
+  "role": "server_type",
+  "rules": [
+    "NO_DEADLINE",
+    "CD_DUMMIES",
+    "ALWAYS_WAIT",
+    "SOLITAIRE",
+    "NO_PRESS",
+    "IGNORE_ERRORS",
+    "POWER_CHOICE"
+  ],
+  "state_history": {},
+  "status": "forming",
+  "timestamp_created": 1777485249670990,
+  "victory": [
+    18
+  ],
+  "win": 18,
+  "zobrist_hash": 1919110489198082658,
+  "moderator_usernames": [
+    "agent_russia",
+    "agent_italy",
+    "agent_austria",
+    "agent_germany",
+    "agent_turkey",
+    "agent_england",
+    "agent_france"
+  ],
+  "observer": {
+    "abbrev": null,
+    "adjust": [],
+    "centers": [],
+    "civil_disorder": 0,
+    "controller": {
+      "1777485249778632": "dummy",
+      "1777485249778682": "observer_type"
+    },
+    "homes": null,
+    "influence": [],
+    "name": "observer_type",
+    "order_is_set": 0,
+    "orders": {},
+    "retreats": {},
+    "role": "server_type",
+    "tokens": [],
+    "units": [],
+    "vote": "neutral",
+    "wait": true
+  },
+  "omniscient": {
+    "abbrev": null,
+    "adjust": [],
+    "centers": [],
+    "civil_disorder": 0,
+    "controller": {
+      "1777485249778666": "dummy",
+      "1777485249778694": "observer_type"
+    },
+    "homes": null,
+    "influence": [],
+    "name": "omniscient_type",
+    "order_is_set": 0,
+    "orders": {},
+    "retreats": {},
+    "role": "server_type",
+    "tokens": [],
+    "units": [],
+    "vote": "neutral",
+    "wait": true
+  },
+  "omniscient_usernames": []
+}

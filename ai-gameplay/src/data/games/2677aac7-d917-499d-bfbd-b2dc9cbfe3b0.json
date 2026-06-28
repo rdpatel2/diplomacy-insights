@@ -1,0 +1,409 @@
+{
+  "controlled_powers": null,
+  "daide_port": null,
+  "deadline": 0,
+  "error": [],
+  "game_id": "2677aac7-d917-499d-bfbd-b2dc9cbfe3b0",
+  "map_name": "standard",
+  "message_history": {},
+  "messages": [
+    {
+      "sender": "AUSTRIA",
+      "recipient": "ITALY",
+      "time_sent": 1777485260165771,
+      "phase": "S1901M",
+      "message": "Greetings Italy! I'd like to propose a DMZ in Venice, Trieste, and Tyrolia to ensure we both have a secure opening. I'm very open to working together long-term, perhaps a Lepanto against Turkey? Let me know your thoughts."
+    },
+    {
+      "sender": "AUSTRIA",
+      "recipient": "RUSSIA",
+      "time_sent": 1777485267159768,
+      "phase": "S1901M",
+      "message": "Greetings Russia. I would like to propose a DMZ in Galicia for Spring 1901 so we can both focus on securing our neutral centers without fear of a bounce or attack. I am very interested in an alliance against Turkey if you are open to it. Let me know your thoughts!"
+    }
+  ],
+  "meta_rules": [],
+  "n_controls": 0,
+  "no_rules": [],
+  "note": "",
+  "observer_level": null,
+  "order_history": {},
+  "outcome": [],
+  "phase": "SPRING 1901 MOVEMENT",
+  "phase_abbr": "",
+  "powers": {
+    "AUSTRIA": {
+      "abbrev": "A",
+      "adjust": [],
+      "centers": [
+        "BUD",
+        "TRI",
+        "VIE"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485253367616": "dummy",
+        "1777485253676725": "agent_austria"
+      },
+      "homes": [
+        "BUD",
+        "TRI",
+        "VIE"
+      ],
+      "influence": [
+        "BUD",
+        "VIE",
+        "TRI"
+      ],
+      "name": "AUSTRIA",
+      "order_is_set": 2,
+      "orders": {
+        "A BUD": "- SER",
+        "F TRI": "- ALB",
+        "A VIE": "- GAL"
+      },
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [
+        "8937cd0399acf01e721131c72634240be2507ecfd99548f01b530112a7e297e985bb87a5d402f6f56e0be01bc4d100cbf9fddb07e1ad964d27d5c099f9b910c89de9a0828ef3ee6ca1b03e2336c87b441515a88609f49cb5da9b8bcc0c73fe410a0bda54c038f83c99ed07e2b44c5d98b496b1c26b46c961c715232fa7c01e7a"
+      ],
+      "units": [
+        "A BUD",
+        "A VIE",
+        "F TRI"
+      ],
+      "vote": "neutral",
+      "wait": true
+    },
+    "ENGLAND": {
+      "abbrev": "E",
+      "adjust": [],
+      "centers": [
+        "EDI",
+        "LON",
+        "LVP"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485253367685": "dummy",
+        "1777485253676751": "agent_england",
+        "1777485303255107": "dummy"
+      },
+      "homes": [
+        "EDI",
+        "LON",
+        "LVP"
+      ],
+      "influence": [
+        "EDI",
+        "LON",
+        "LVP"
+      ],
+      "name": "ENGLAND",
+      "order_is_set": 0,
+      "orders": {},
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [],
+      "units": [
+        "F EDI",
+        "F LON",
+        "A LVP"
+      ],
+      "vote": "neutral",
+      "wait": true
+    },
+    "FRANCE": {
+      "abbrev": "F",
+      "adjust": [],
+      "centers": [
+        "BRE",
+        "MAR",
+        "PAR"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485253367740": "dummy",
+        "1777485253676766": "agent_france"
+      },
+      "homes": [
+        "BRE",
+        "MAR",
+        "PAR"
+      ],
+      "influence": [
+        "BRE",
+        "MAR",
+        "PAR"
+      ],
+      "name": "FRANCE",
+      "order_is_set": 2,
+      "orders": {
+        "F BRE": "- ENG",
+        "A MAR": "- BUR",
+        "A PAR": "- PIC"
+      },
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [
+        "d196835460b490b9546d5c692acac1c4a27e844e9cd1b6724f328a32230e7935ea53696b87aeebeca26964240176ac8d672eb70c39e2f0da9c2d9435353739b92203345b9f590b1fad9b25348e4bb2db5dbb5d7bf2517ca0e5748183c35684bd83dbb9456711ad64bf48338a5c521d0511a674c3a29559470a90c0911e79bc4a"
+      ],
+      "units": [
+        "F BRE",
+        "A MAR",
+        "A PAR"
+      ],
+      "vote": "neutral",
+      "wait": true
+    },
+    "GERMANY": {
+      "abbrev": "G",
+      "adjust": [],
+      "centers": [
+        "BER",
+        "KIE",
+        "MUN"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485253367797": "dummy",
+        "1777485253676778": "agent_germany"
+      },
+      "homes": [
+        "BER",
+        "KIE",
+        "MUN"
+      ],
+      "influence": [
+        "KIE",
+        "BER",
+        "MUN"
+      ],
+      "name": "GERMANY",
+      "order_is_set": 2,
+      "orders": {
+        "F KIE": "- DEN",
+        "A BER": "- KIE",
+        "A MUN": "- RUH"
+      },
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [
+        "6e66d9d05a64c4f858430e50873e63ebc3eae147f0161ee6de0f805d65396331c5511468c387c3cc2c5749fc443b8bb6413c73678888e91c93eee98c8add91321633e4c033f8fdaf675fd16132ab38f5c1c7ad90421ad1e4a6ed522b31bdbe07db14e9b1b51764cfd15fcd2aa3fbc0facf0171723d6e338bcd452ad02c5ebc8e"
+      ],
+      "units": [
+        "F KIE",
+        "A BER",
+        "A MUN"
+      ],
+      "vote": "neutral",
+      "wait": true
+    },
+    "ITALY": {
+      "abbrev": "I",
+      "adjust": [],
+      "centers": [
+        "NAP",
+        "ROM",
+        "VEN"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485253367852": "dummy",
+        "1777485253676790": "agent_italy"
+      },
+      "homes": [
+        "NAP",
+        "ROM",
+        "VEN"
+      ],
+      "influence": [
+        "NAP",
+        "ROM",
+        "VEN"
+      ],
+      "name": "ITALY",
+      "order_is_set": 2,
+      "orders": {
+        "F NAP": "- ION",
+        "A ROM": "- TUS",
+        "A VEN": "- APU"
+      },
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [
+        "d40eec4d7c173997d21590d5227f3c630d9eec6b3264409a8a7e46dbf721667c575580947b76350e651a8b9c90e3c41ba3bfe4b51c9cdc8778a36619d81ab97072e995901f023db95fa3a17003167fff0a4aa3ec188ddcd6d1113100fe57ec7251e5bede69df6279e2efc01552864c80c4b53f1d9e1865df04977e7ef5e6af4d"
+      ],
+      "units": [
+        "F NAP",
+        "A ROM",
+        "A VEN"
+      ],
+      "vote": "neutral",
+      "wait": true
+    },
+    "RUSSIA": {
+      "abbrev": "R",
+      "adjust": [],
+      "centers": [
+        "MOS",
+        "SEV",
+        "STP",
+        "WAR"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485253367902": "dummy",
+        "1777485253676802": "agent_russia"
+      },
+      "homes": [
+        "MOS",
+        "SEV",
+        "STP",
+        "WAR"
+      ],
+      "influence": [
+        "WAR",
+        "MOS",
+        "SEV",
+        "STP"
+      ],
+      "name": "RUSSIA",
+      "order_is_set": 2,
+      "orders": {
+        "A MOS": "- LVN",
+        "F STP/SC": "S A MOS - LVN",
+        "A WAR": "S A MOS - LVN",
+        "F SEV": "- RUM"
+      },
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [
+        "77e7a2c3e46b4e1cd513ae24522d1feea08617aa38dabc72c8c8115cd6cfe5aa1e30e71a5a870a54deac33c34e0a5c3262eed9494791bbc9379728c1b590c2dd6d33df4b98013cf7e9427d908b1fa8c6cd312161f19a19659b0e413aac5c773755b7841ab00db24d4f227540e6b3d42cd5222c9301c409cd2c7be561c7d425db"
+      ],
+      "units": [
+        "A WAR",
+        "A MOS",
+        "F SEV",
+        "F STP/SC"
+      ],
+      "vote": "neutral",
+      "wait": true
+    },
+    "TURKEY": {
+      "abbrev": "T",
+      "adjust": [],
+      "centers": [
+        "ANK",
+        "CON",
+        "SMY"
+      ],
+      "civil_disorder": 0,
+      "controller": {
+        "1777485253367950": "dummy",
+        "1777485253676813": "agent_turkey"
+      },
+      "homes": [
+        "ANK",
+        "CON",
+        "SMY"
+      ],
+      "influence": [
+        "ANK",
+        "CON",
+        "SMY"
+      ],
+      "name": "TURKEY",
+      "order_is_set": 2,
+      "orders": {
+        "F ANK": "- ARM",
+        "A CON": "- BUL",
+        "A SMY": "- ANK"
+      },
+      "retreats": {},
+      "role": "server_type",
+      "tokens": [
+        "e5e49057d895dd282b4ec44d206b75202276fa9e686e809cbe230263bfaa43cf75d1aa7e8226d7f5b1fa42a1c0326ceb7a5c28b769aa0fd914b791c117f0033948b585899702f94dc597e0f04b951a0664e42466bf84d125dcd2da7ca564b931c22afc7f0cc0f308a9b4b4b9b980037cb47345dd28610a2760b2742b992727dd"
+      ],
+      "units": [
+        "F ANK",
+        "A CON",
+        "A SMY"
+      ],
+      "vote": "neutral",
+      "wait": true
+    }
+  },
+  "registration_password": null,
+  "result_history": {},
+  "role": "server_type",
+  "rules": [
+    "NO_DEADLINE",
+    "CD_DUMMIES",
+    "ALWAYS_WAIT",
+    "SOLITAIRE",
+    "NO_PRESS",
+    "IGNORE_ERRORS",
+    "POWER_CHOICE"
+  ],
+  "state_history": {},
+  "status": "forming",
+  "timestamp_created": 1777485253367480,
+  "victory": [
+    18
+  ],
+  "win": 18,
+  "zobrist_hash": 1919110489198082658,
+  "moderator_usernames": [
+    "agent_russia",
+    "agent_italy",
+    "agent_austria",
+    "agent_germany",
+    "agent_turkey",
+    "agent_england",
+    "agent_france"
+  ],
+  "observer": {
+    "abbrev": null,
+    "adjust": [],
+    "centers": [],
+    "civil_disorder": 0,
+    "controller": {
+      "1777485253368444": "dummy",
+      "1777485253368506": "observer_type"
+    },
+    "homes": null,
+    "influence": [],
+    "name": "observer_type",
+    "order_is_set": 0,
+    "orders": {},
+    "retreats": {},
+    "role": "server_type",
+    "tokens": [],
+    "units": [],
+    "vote": "neutral",
+    "wait": true
+  },
+  "omniscient": {
+    "abbrev": null,
+    "adjust": [],
+    "centers": [],
+    "civil_disorder": 0,
+    "controller": {
+      "1777485253368499": "dummy",
+      "1777485253368515": "observer_type"
+    },
+    "homes": null,
+    "influence": [],
+    "name": "omniscient_type",
+    "order_is_set": 0,
+    "orders": {},
+    "retreats": {},
+    "role": "server_type",
+    "tokens": [],
+    "units": [],
+    "vote": "neutral",
+    "wait": true
+  },
+  "omniscient_usernames": []
+}
